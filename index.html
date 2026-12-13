@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practice! 2.0 — Foundation V1.40.24.4</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practice! 2.0 — Foundation V1.40.24.5</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#17243a;font:16px system-ui,sans-serif}main{max-width:720px;margin:16px auto;background:white;border-radius:14px;padding:20px}h1{margin:0}small{color:#52647b}button,input{font:inherit;border-radius:8px;padding:12px}button{background:#1764bb;border:0;color:white;cursor:pointer;min-height:44px}button:disabled{opacity:.45}input{border:1px solid #aab8c8;width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.full{width:100%;margin:8px 0}.folder{display:block;width:100%;text-align:left;background:#f0f4f9;color:#17243a;margin:5px 0}.secondary{background:#e4eaf2;color:#17243a}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f9;padding:12px;border-radius:8px;max-height:240px;overflow:auto}#path{overflow-wrap:anywhere;font-weight:600}#status{font-weight:600}section{border-top:1px solid #dbe3ed;margin-top:20px;padding-top:16px}label{display:block;margin:10px 0 6px} @media(max-width:740px){main{margin:8px;padding:16px}}
 
 .current-folder{background:#f0f4f9;border:1px solid #dbe3ed;border-radius:12px;padding:18px 12px;text-align:center;margin:12px 0}.current-folder svg{display:block;width:76px;height:60px;margin:0 auto 6px}.current-folder h2{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:4px 0;overflow-wrap:anywhere}.current-folder small{display:block}#path{font-size:13px;font-weight:400;color:#52647b;margin:8px 0 14px;overflow-wrap:anywhere}#select{white-space:normal;overflow-wrap:anywhere}
@@ -2267,7 +2267,7 @@ const continue424=continueIntent;continueIntent=async function(){if(storageKind=
 // The current build number is displayed through the inherited Help menu.
 // V1.40.24.3 — observation only; parent security checks remain authoritative.
 (function(){
-const build='F244-RECOVERY-01', events=[]; let run=0;
+const build='F245-MARKER-01', events=[]; let run=0;
 const note=(s)=>{events.push(new Date().toISOString().slice(11,19)+'  '+s);if(events.length>40)events.shift();};
 const identityFormat=x=>typeof x!=='string'||!x?'None':x.startsWith('google-account:')?'Permission ID (new)':x.startsWith('local-')?'Local handle':'Legacy / other';
 const liveEmail=()=>googleLive18()&&diagnosticAccount243?.epoch===authEpoch424&&diagnosticAccount243.root===(storageKind==='google'?accountRoot:googleSession?.accountRoot)?diagnosticAccount243.email||'Not returned by Google':'Not verified in this session';
@@ -2284,7 +2284,7 @@ el('h2','Google Drive Security Diagnostics',dlg).id='diagTitle243';el('p','Read-
 const summary=el('div','',dlg), results=el('div','',dlg);el('h3','Activity in this page session',dlg);const trace=el('pre','',dlg);const controls=el('div','',dlg);controls.className='diagActions243';const probe=button34('Verify Folder Access',()=>verify());const refresh=button34('Refresh Display',()=>render());const close=button34('Close',()=>dlg.close());controls.append(probe,refresh,close);document.body.append(dlg);
 function rows(parent,heading,values){el('h3',heading,parent);const dl=el('dl','',parent);for(const [k,v] of values){el('dt',k,dl);el('dd',String(v??'Unavailable'),dl);}}
 function render(){summary.replaceChildren();const sc=scope117, id=sc?.chain?.at(-1)?.id, r=record421(accountRoot), old=sc?.root?record421(sc.root):null, remembered=safeRead(rootRegistry421), matching=Array.isArray(remembered)?remembered.filter(x=>x?.id===id):[];const connected=googleLive18()?(storageKind==='google'?accountRoot:googleSession?.accountRoot):null;const activeRoot=active?.root;const allDefaults=safeRead(DEFAULT);const defaultConnected=connected&&allDefaults?.[connected];
-rows(summary,'Build and connection',[['Build','Foundation V1.40.24.4 / '+build],['Origin',location.origin],['Authorized origin',liveOrigin424()?'Yes':'No'],['OAuth client / Picker project',PICKER_APP_ID],['Required scope','drive.file only'],['Verified Google session',googleLive18()?'Yes':'No'],['Connected Google email',liveEmail()],['Connected Google identity',connected||'Not verified'],['Connection identity format',identityFormat(connected)],['Current storage provider',storageKind],['Google token lifetime remaining',googleLive18()?Math.max(0,Math.floor((googleTokenExpiresAt-Date.now())/1000))+' seconds':'Not verified']]);
+rows(summary,'Build and connection',[['Build','Foundation V1.40.24.5 / '+build],['Origin',location.origin],['Authorized origin',liveOrigin424()?'Yes':'No'],['OAuth client / Picker project',PICKER_APP_ID],['Required scope','drive.file only'],['Verified Google session',googleLive18()?'Yes':'No'],['Connected Google email',liveEmail()],['Connected Google identity',connected||'Not verified'],['Connection identity format',identityFormat(connected)],['Current storage provider',storageKind],['Google token lifetime remaining',googleLive18()?Math.max(0,Math.floor((googleTokenExpiresAt-Date.now())/1000))+' seconds':'Not verified']]);
 rows(summary,'Remembered Project Folder',[['Folder name',sc?.chain?.at(-1)?.name],['Folder ID',id],['Remembered provider',sc?.provider],['Remembered account identity',sc?.root],['Remembered identity format',identityFormat(sc?.root)],['Remembered email',sc?.provider==='google'&&connected&&sc.root===connected?liveEmail():'Not verified / not stored by parent'],['Identity matches',connected&&sc?.root?String(connected===sc.root):'Not comparable'],['Registry for current account',connected?(record421(connected)?.name||'No registration'):'Not verified'],['Registry folder ID',connected?record421(connected)?.id:null],['Registry for remembered identity',old?.name||'No registration'],['Registrations for same folder ID',matching.length],['Default folder for current account',defaultConnected?.at?.(-1)?.name||'None'],['Active project identity format',identityFormat(activeRoot)],['Project Manager state',pmListState4213],['Manager status',$('welcomeNotice').textContent]]);
 rows(summary,'Import pathway',[['Google Picker configured',pickerKey424?'Yes (key hidden)':'No'],['Picker library loaded',window.google?.picker?.PickerBuilder?'Yes':'No'],['Current import UI',mi19?(browserMode==='import'&&!$('browser').hidden?'Custom navigator visible':'Import in progress'):'No import in progress'],['Last observed events',events.filter(x=>/pathway|Import commit/.test(x)).slice(-4).join('\n')||'None in this page session']]);trace.textContent=events.join('\n')||'No recorded activity yet.';probe.disabled=busy||storageKind!=='google'||!googleLive18()||!connected||!id||probeRunning;}
 let probeRunning=false;
@@ -2299,7 +2299,7 @@ const update=()=>{pm.hidden=screen!=='welcome';accountLine.hidden=screen!=='welc
 
 // V1.40.24.4 — explicit remembered-folder authorization probe. No adoption or migration.
 (function(){
- const build244='F244-RECOVERY-01';
+ const build244='F245-MARKER-01';
  let running244=false, report244='No folder selection attempted.', picker244=null;
  const dialog=document.createElement('dialog');dialog.id='recovery244';
  const css=document.createElement('style');css.textContent='#recovery244{background:#1b1b1b;color:white;border:1px solid #666;border-radius:8px;padding:18px;width:min(560px,calc(100vw - 30px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}#recovery244::backdrop{background:#0009}#recovery244 p,#recovery244 pre{overflow-wrap:anywhere;white-space:pre-wrap}#recovery244 button,#recoveryOpen244{margin:4px;padding:8px 12px}#recovery244 pre{background:#111;padding:10px;font-size:13px}';document.head.append(css);
@@ -2309,15 +2309,33 @@ const update=()=>{pm.hidden=screen!=='welcome';accountLine.hidden=screen!=='welc
  add244('p','This test opens Google Picker for the exact remembered folder. Selecting it explicitly grants this application access to that item under drive.file. No files, project registrations or permissions are edited by Practice!; Google may retain the selected-item grant. Selecting a folder does not automatically authorize its contents.');
  const result=add244('pre',report244);result.setAttribute('aria-live','polite');
  const select=button34('Select Remembered Folder in Google Picker',()=>start244());
- const copy=button34('Copy Safe Recovery Report',async()=>{try{await navigator.clipboard.writeText('Foundation V1.40.24.4 / '+build244+'\n'+report244);copyStatus.textContent='Copied — no account, folder or project identifiers included.';}catch{copyStatus.textContent='Clipboard unavailable. Select the report text and copy manually.';}});
+ const copy=button34('Copy Safe Recovery Report',async()=>{try{await navigator.clipboard.writeText('Foundation V1.40.24.5 / '+build244+'\n'+report244);copyStatus.textContent='Copied — no account, folder or project identifiers included.';}catch{copyStatus.textContent='Clipboard unavailable. Select the report text and copy manually.';}});
  const close=button34('Close',()=>dialog.close());dialog.append(select,copy,close);const copyStatus=add244('p','');document.body.append(dialog);
  function context244(){if(PREVIEW||!liveOrigin424()||screen!=='welcome'||active||busy||intent||storageKind!=='google'||!googleLive18()||!pickerKey424||scope117?.provider!=='google')throw Error('Not ready');const id=scope117.chain?.at(-1)?.id;if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,256}$/.test(id)||id==='root')throw Error('No remembered folder');const c=googleContext424();if(!diagnosticAccount243?.email||diagnosticAccount243.root!==c.root||diagnosticAccount243.epoch!==c.epoch)throw Error('Account not verified');return {c,id,oldRoot:scope117.root,name:scope117.chain.at(-1).name};}
  function check244(x){sameGoogle424(x.c);if(screen!=='welcome'||active||busy||intent||storageKind!=='google'||scope117?.provider!=='google'||scope117.root!==x.oldRoot||scope117.chain?.at(-1)?.id!==x.id||scope117.chain.at(-1).name!==x.name)throw Error('Context changed');}
  function code244(e){const m=/HTTP (\d{3})/.exec(String(e?.message||''));return m?'HTTP '+m[1]+' — access not confirmed':'Not confirmed';}
+ // V1.40.24.5 — report each private-marker requirement without exposing metadata values.
+ function markerReport245(m){
+  const p=m?.appProperties;
+  const object=!!p&&typeof p==='object'&&!Array.isArray(p);
+  const own=k=>object&&Object.prototype.hasOwnProperty.call(p,k);
+  const state=(k,test)=>!own(k)?'MISSING':test(p[k])?'PASS':'INVALID';
+  return [
+   'Private metadata object: '+(object?'RETURNED':p==null?'NOT RETURNED':'INVALID'),
+   'Private marker practiceProjectFolder: '+state('practiceProjectFolder',v=>v==='true'),
+   'Private marker practiceNamespace: '+state('practiceNamespace',v=>v===NS424),
+   'Private marker appRole: '+state('appRole',v=>v==='ProjectFolder'),
+   'Private marker schemaVersion: '+state('schemaVersion',v=>v==='1'),
+   'Private marker pfid: '+state('pfid',v=>typeof v==='string'&&UUID424.test(v)),
+   'Practice! folder name suffix: '+(typeof m?.name==='string'&&m.name.toLowerCase().endsWith(suffix.toLowerCase())?'PASS':'FAIL'),
+   'Marker visibility note: missing values may be absent or private to another application.'
+  ];
+ }
  async function verifySelected244(x,ids){const out=[];if(ids.length!==1||ids[0]!==x.id)return 'Selection rejected — not the exact remembered folder. No metadata requested; no registration changed.';out.push('Exact remembered folder selected: YES');try{check244(x);}catch{return out.concat('Connection or remembered folder changed — stopped.').join('\n');}
  let m;try{m=await api(API+'/'+encodeURIComponent(x.id)+'?fields='+encodeURIComponent('id,name,mimeType,parents,trashed,spaces,ownedByMe,appProperties,capabilities(canAddChildren,canEdit)'));check244(x);}catch(e){return out.concat('Direct metadata: '+code244(e),'Registration: unchanged').join('\n');}
  const exact=m.id===x.id, type=m.mimeType===FOLDER, live=m.trashed===false, owned=m.ownedByMe===true, marked=marked421(m), writable=m.capabilities?.canAddChildren===true;
  out.push('Direct metadata: returned','Exact ID: '+(exact?'YES':'NO'),'Folder type: '+(type?'YES':'NO'),'Not trashed: '+(live?'YES':'NO'),'Owned by connected account: '+(owned?'YES':'NO'),'Practice! private marker valid: '+(marked?'YES':'NO'),'Can add children: '+(writable?'YES':'NO'));
+ out.push(...markerReport245(m));
  if(!exact||!type||!live||!owned||!marked||!writable)return out.concat('Root and project verification: NOT ATTEMPTED — security requirements not met','Registration: unchanged').join('\n');
  let v;try{v=await rootCandidates421();check244(x);if(v.folder?.id!==x.id||v.folder.appProperties?.pfid!==m.appProperties?.pfid||v.folder.capabilities?.canAddChildren!==true)return out.concat('Unique verified root folder: NO','Registration: unchanged').join('\n');out.push('Unique verified root folder: YES');}catch(e){return out.concat('Root verification: '+code244(e),'Registration: unchanged').join('\n');}
  try{const raw=await list(x.id,true);check244(x);const rows=verifiedProjectRows424(raw,v.folder);out.push('Visible entries: '+raw.length,'Verified Practice! project metadata: '+rows.length,'Note: restricted access may omit ungranted child files.');}catch(e){out.push('Project metadata listing: '+code244(e));}
@@ -2332,6 +2350,6 @@ const update=()=>{pm.hidden=screen!=='welcome';accountLine.hidden=screen!=='welc
  const beforeSync=sync;sync=function(...args){const v=beforeSync.apply(this,args);update244();return v;};update244();
 })();
 
-document.title='Practice! 2.0 — Foundation V1.40.24.4';$('versionLabel').textContent='Foundation V1.40.24.4';$('aboutCommand').onclick=()=>alert('Practice! 2.0 — Foundation V1.40.24.4\nParent: V1.40.24.3\nBuild marker: F244-RECOVERY-01\nExplicit remembered-folder Picker probe; no registration changes.\nGitHub Pages origin only; live acceptance pending.');
+document.title='Practice! 2.0 — Foundation V1.40.24.5';$('versionLabel').textContent='Foundation V1.40.24.5';$('aboutCommand').onclick=()=>alert('Practice! 2.0 — Foundation V1.40.24.5\nParent: V1.40.24.4\nBuild marker: F245-MARKER-01\nExplicit remembered-folder Picker probe with per-property private marker diagnostics; no registration changes.\nGitHub Pages origin only; live acceptance pending.');
 
 </script></body></html>
