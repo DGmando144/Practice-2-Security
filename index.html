@@ -2254,7 +2254,7 @@ function sameGoogle424(c){const v=googleContext424();if(v.auth!==c.auth||v.root!
 async function googleMediaMeta424(id,auth,root,kind){if(typeof id!=='string'||!/^[A-Za-z0-9_-]+$/.test(id))throw Error('Invalid Google file reference.');const c=googleContext424();if(c.auth!==auth||c.root!==root)throw Error('Google account changed.');const r=await fetch(API+'/'+encodeURIComponent(id)+'?fields=id,name,mimeType,size,trashed,parents',{headers:{Authorization:'Bearer '+auth},cache:'no-store',redirect:'error'});sameGoogle424(c);if(!r.ok){if(r.status===401)clearAuth424();throw Error('Google media authorization not confirmed (HTTP '+r.status+').');}const m=await r.json();if(m.id!==id||m.trashed!==false||!miType19(m)||m.mimeType!==mime424[miType19(m)]||(kind&&miType19(m)!==kind))throw Error('Selected file has an unexpected type. No content downloaded.');return m;}
 const resolveBase424=resolve20;resolve20=async function(x){const f=await resolveBase424(x);return validateMedia424(f,x.type);};
 // V1.40.24.6: deployment-owned browser API key; never read a browser-stored key or prompt users.
-const deployedPickerKey246='AIzaSyBJFbzDsZ0JpCdWwr9xe1k25YW6MDxBjJo';
+const deployedPickerKey246='__PRACTICE_PICKER_DEPLOYMENT_KEY_246__';
 const pickerKey424=/^AIza[A-Za-z0-9_-]{25,100}$/.test(deployedPickerKey246)?deployedPickerKey246:'';
 let pickerLegacyCleanup246='Not attempted (outside authorized origin)';
 if(liveOrigin424()){try{localStorage.removeItem('Practice2.pickerKey.424');pickerLegacyCleanup246='Removed or already absent';}catch{pickerLegacyCleanup246='Could not remove legacy preference';}}
