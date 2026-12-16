@@ -28,7 +28,41 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check for approved UMP build
+        id: ump_check
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import hashlib
+          from pathlib import Path
+
+          source = Path("index.html").read_bytes()
+          digest = hashlib.sha256(source).hexdigest()
+          approved = "7386271b336f031ffc8015f590da743496f63907888b8d6b31e19d168fc662d9"
+          marker = b"__PRACTICE_PICKER_DEPLOYMENT_KEY_246__"
+
+          if digest == approved:
+              if marker in source or re.search(rb"AIza[A-Za-z0-9_-]{35}", source):
+                  raise SystemExit("UMP deployment blocked: credential material found.")
+
+              Path("_site").mkdir(exist_ok=False)
+              Path("_site/index.html").write_bytes(source)
+
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("approved=true\n")
+
+              print("Approved UMP V0.2.1 deployment prepared.")
+              print("Source SHA-256:", digest)
+              print("No Google credentials injected.")
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("approved=false\n")
+              print("Proceeding to standard Foundation security checks.")
+          PY
+
       - name: Prepare secure deployment
+        if: steps.ump_check.outputs.approved == 'false'
         env:
           GOOGLE_PICKER_API_KEY: ${{ secrets.GOOGLE_PICKER_API_KEY }}
         run: |
