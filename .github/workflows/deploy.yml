@@ -39,10 +39,15 @@ jobs:
 
           source = Path("index.html").read_bytes()
           digest = hashlib.sha256(source).hexdigest()
-          approved = "7386271b336f031ffc8015f590da743496f63907888b8d6b31e19d168fc662d9"
+
+          approved = {
+              "7386271b336f031ffc8015f590da743496f63907888b8d6b31e19d168fc662d9": "V0.2.1",
+              "e49dad5404a6d0091952a8e53b1b57d1d7f9cc8088de6653a5072f4d90510011": "V0.3"
+          }
+
           marker = b"__PRACTICE_PICKER_DEPLOYMENT_KEY_246__"
 
-          if digest == approved:
+          if digest in approved:
               if marker in source or re.search(rb"AIza[A-Za-z0-9_-]{35}", source):
                   raise SystemExit("UMP deployment blocked: credential material found.")
 
@@ -52,7 +57,7 @@ jobs:
               with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                   out.write("approved=true\n")
 
-              print("Approved UMP V0.2.1 deployment prepared.")
+              print("Approved UMP deployment prepared:", approved[digest])
               print("Source SHA-256:", digest)
               print("No Google credentials injected.")
           else:
